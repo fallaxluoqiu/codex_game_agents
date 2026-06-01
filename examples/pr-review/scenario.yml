@@ -1,0 +1,22 @@
+id: pr-review
+title: Classify pull request risk
+task: |
+  Review the simulated pull request notes and write review.md with a risk level,
+  primary concern, and recommended maintainer action.
+setup: []
+checks:
+  - name: review-file
+    command: python check_review.py
+    timeout_seconds: 30
+scoring:
+  pass_threshold: 1.0
+allowed_paths:
+  - review.md
+mock:
+  actions:
+    - type: write_file
+      path: review.md
+      content: |
+        risk: high
+        concern: The change removes authentication checks from the admin route.
+        action: Request changes before merge.

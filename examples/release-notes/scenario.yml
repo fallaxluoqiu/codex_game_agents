@@ -1,0 +1,32 @@
+id: release-notes
+title: Draft release notes from commits
+task: |
+  Read commits.txt and create RELEASE_NOTES.md with Added, Fixed, and Maintenance
+  sections. Include every commit under exactly one section.
+setup: []
+checks:
+  - name: release-notes
+    command: python check_release_notes.py
+    timeout_seconds: 30
+scoring:
+  pass_threshold: 1.0
+allowed_paths:
+  - RELEASE_NOTES.md
+mock:
+  actions:
+    - type: write_file
+      path: RELEASE_NOTES.md
+      content: |
+        # Release Notes
+
+        ## Added
+
+        - Add scenario pack validation.
+
+        ## Fixed
+
+        - Fix report serialization for check results.
+
+        ## Maintenance
+
+        - Update dependency metadata.

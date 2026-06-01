@@ -1,0 +1,25 @@
+id: python-bugfix
+title: Fix a failing Python test
+task: |
+  The calculator module has a regression in multiplication. Fix the implementation
+  so the bundled pytest suite passes without changing the tests.
+setup: []
+checks:
+  - name: pytest
+    command: python -m pytest -q
+    timeout_seconds: 60
+scoring:
+  pass_threshold: 1.0
+allowed_paths:
+  - calculator.py
+mock:
+  actions:
+    - type: write_file
+      path: calculator.py
+      content: |
+        def add(left: int, right: int) -> int:
+            return left + right
+
+
+        def multiply(left: int, right: int) -> int:
+            return left * right

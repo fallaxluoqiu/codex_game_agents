@@ -1,0 +1,3 @@
+feat: add scenario pack validation
+fix: report serialization for check results
+chore: update dependency metadata
